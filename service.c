@@ -22,8 +22,8 @@ Record* service_generate_data(const size_t number) {
     if (records == NULL) return NULL;
 
     for (size_t id = 0; id < number; id++) {
-        records[id].id = id;
-        snprintf(records[id].name, sizeof(records[id].name), "sensor_%zu", id);
+        records[id].id = id + 1;
+        snprintf(records[id].name, sizeof(records[id].name), "sensor_%zu", id + 1);
         records[id].value = rand() % 251 + 50;
     }
 
@@ -170,6 +170,7 @@ int service_write_record_in_file(const Record *records, size_t records_size) {
     for (size_t i = 0; i < records_size; i++) fprintf(file, "%-5d %-20s %5d\n", records[i].id, records[i].name, records[i].value);
 
     fclose(file);
+    return 0;
 }
 
 int service_free_records(Record* records) {
